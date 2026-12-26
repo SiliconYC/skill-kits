@@ -1,0 +1,3 @@
+interface:
+  display_name: "查阅书仓手册"
+  short_description: "按任务查找适用手册，或通过千云代号直接读取书仓中的文章"

@@ -1,0 +1,6 @@
+interface:
+  display_name: "搜索 Tabler 图标"
+  short_description: "按名称、分类和标签搜索vitro 内置 SVG，取得可用的图标短路径"
+  default_prompt: "用 $vitro-tabler-svg-search 查找适合当前操作的图标并核对短路径。"
+policy:
+  allow_implicit_invocation: true

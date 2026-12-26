@@ -1,0 +1,4 @@
+interface:
+  display_name: "提交前查阅与作用域巡检"
+  short_description: "按提交变更查阅关联文章，或按指定 Git 版本手动巡检失效声明"
+  default_prompt: "用 $vitro-review-manual-scope 查询本次已选提交可能影响的书仓文章。仅提供提醒，不更改提交内容。"
