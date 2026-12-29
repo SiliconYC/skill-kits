@@ -24,5 +24,6 @@
 | 提交前提醒与手动巡检 | [vitro-review-manual-scope](vitro/vitro-review-manual-scope/SKILL.md) |
 | 显式使用 AI 工具箱 | [vitro-ai-toolbox](vitro/vitro-ai-toolbox/SKILL.md) |
 | 选择 Tabler 图标 | [vitro-tabler-svg-search](vitro/vitro-tabler-svg-search/SKILL.md) |
+| 跨仓库选择测试、核对 Web 构建 | [vitro-test-scope](vitro/vitro-test-scope/SKILL.md) |
 | 筛选并执行 Python 测试 | [vitro-python-testing](vitro/vitro-python-testing/SKILL.md) |
 | C++ 构建与测速 | [vitro-cpp-service](vitro/vitro-cpp-service/SKILL.md) |

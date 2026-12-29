@@ -1,0 +1,29 @@
+---
+name: vitro-test-scope
+description: 在 lab 或其他仓库为 Python、JavaScript、TypeScript、React、Three.js、Node、pnpm 项目选择测试、核对受影响版本、按需构建或排查重复安装、预览与打包时使用。覆盖混合仓库、资源、路由和配置变更。
+---
+
+# 按变更选择测试与构建
+
+## 先选范围
+
+在支持的项目中，运行测试或决定是否构建前，先用受信任的 `lab` 中的筛选器查询目标工作树。混合改动一起提交给筛选器，再分别按技术栈验收。检查目标仓库的 `AGENTS.md`、门禁和本次授权。Python 同时遵守 `vitro-python-testing`，不能自行启动全仓测试。
+
+```powershell
+$工具 = 'D:/02-Coding/vitro_union/lab/孵化器/测试范围筛选器/__main__.py'
+$解释器 = "$HOME/.conda/envs/vt/python.exe"
+& $解释器 -I -B -X utf8 $工具 select --root . --changed '相对路径' --output '本地测试留痕/测试范围筛选器/日常/选择.json'
+```
+
+- 指定本轮改动的实际路径，重复 `--changed` 可包含源码、资源、测试、配置、删除和改名前后的路径。也可用 `--base HEAD` 比对 Git 或用 `--changes-file` 提供清单。Git 不包含被忽略且未跟踪的文件。
+- 检查 `candidate`、`conservative`、`uncertainties`、`fallback_reasons`。有 `web` 时检查项目、版本、依赖链、原生动作、未映射文件及风险。`repository` 中的空列表表示建议全仓。零候选、工具不可用、发现缺口与旧报告都不能证明无需验证。
+- 普通查询不执行仓库代码。仅在可信工作树按需使用 `--collect-python` 或 `--collect-playwright` 核对原生清单。新增或删除、配置变化、切换工作树或结果可疑时重新选择，必要时加 `--verify`。清单和构建命中均不能用作测试通过证据。
+
+## 执行与交付
+
+1. 对声明 `.test-scope.json` 的网页项目，先用 `web --stage quick` 或 `web --stage check` 预览本轮计划。仅对可信且已获准执行的项目加 `--run`。已接入的项目可用 `pnpm scope plan --stage check --changed 路径` 预览，`pnpm scope check --changed 路径` 会先重新选择再执行。
+2. 普通编辑先运行相关规则或源码检查。交互改动验证真实组件、浏览器和宿主。仅在验收需要生产或离线页面时准备对应产物。开发服务器已能验证的行为无需反复全仓打包。不要同时再跑覆盖相同工作的聚合脚本。
+3. `build` 核对需要的构建目标，`publish` 准备项目声明的发布目录，`gate` 仅调用已声明的门禁。三者均不能替代仓库明确要求的操作。区分产物可用、已经部署和用户实际打开的版本，保护共享资源。`--force` 只用于确需重建的目标。
+4. 核对退出码、`status`、`issues` 和每项 `state`。失败、未命中、未执行或部分验证必须说明。遇到缺口按实际入口补查，完成后按照 `tenet-repository-test-gate` 报告覆盖、失败与限制。若相关输入再次发生变化，重新选择并验证。
+
+[命令与接入方法](references/cli.md)说明环境变量、阶段、收集和复用条件。

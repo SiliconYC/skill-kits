@@ -9,7 +9,7 @@ description: 用于 Python 测试代码与测试数据的创建、维护和组�
 
 测试代码是生产代码的配套资产，必须随生产代码共同维护。不得留下过时测试，也不得通过破坏有效测试来掩盖错误。
 
-测试执行及失败处理遵循 `tenet-repository-test-gate`。
+测试执行及失败处理遵循 `tenet-repository-test-gate`。测试前先按仓库约定选择变更范围。本机提供 `vitro-test-scope` 时先查询，Python 的原生收集、全仓授权和进程回收遵循 `vitro-python-testing`。
 
 ## 测试资产的维护
 
