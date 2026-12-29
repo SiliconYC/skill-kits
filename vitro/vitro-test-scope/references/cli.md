@@ -28,6 +28,8 @@
 
 `pnpm scope` 是可选入口。项目脚本加载分发的 `vitro-test-scope/scripts/web.cjs`。`select` 只查询，`plan` 只预览。`quick`、`check`、`build`、`publish`、`gate` 会执行对应阶段。未给来源时按 `--base HEAD` 查询，建议明确列出当前改动，避免并行任务相互干扰。没有声明某阶段时查阅项目原生入口。
 
+`untrackedLocal` 只用于仓库明确声明的未跟踪留痕。看 `local_untracked` 的样例和数量，`pnpm scope select --include-local` 可复查全部 Git 变动。已纳管文件、重命名双方和显式清单保留。普通源码引用的资源会重新纳入。`localReviewers` 仅供核实过的留痕生成工具和审片页。`independentPython` 逐个声明独立脚本，真实消费关系与 Python 验证仍然有效。不能拿这些规则屏蔽交付资产。
+
 部署不同可用 `VITRO_SCOPE_LAUNCHER`、`VITRO_SCOPE_PYTHON`、`VITRO_SCOPE_CLI` 分别指定启动脚本、解释器及 `__main__.py` 的受信任绝对路径。不要从陌生仓库加载工具副本。`VITRO_SCOPE_RUNTIME` 仅用于隔离测试或独立用户缓存，日常保持默认以便共用队列。
 
 ## 复用条件

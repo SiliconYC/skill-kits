@@ -15,7 +15,7 @@ $解释器 = "$HOME/.conda/envs/vt/python.exe"
 & $解释器 -I -B -X utf8 $工具 select --root . --changed '相对路径' --output '本地测试留痕/测试范围筛选器/日常/选择.json'
 ```
 
-- 指定本轮改动的实际路径，重复 `--changed` 可包含源码、资源、测试、配置、删除和改名前后的路径。也可用 `--base HEAD` 比对 Git 或用 `--changes-file` 提供清单。Git 不包含被忽略且未跟踪的文件。
+- 指定本轮改动的实际路径，重复 `--changed` 可包含源码、资源、测试、配置、删除和改名前后的路径。也可用 `--base HEAD` 比对 Git 或用 `--changes-file` 提供清单。Git 不包含被忽略且未跟踪的文件。报告出现 `local_untracked` 时检查未纳管的本地留痕，必要时用 `--base HEAD --include-local` 复核。
 - 检查 `candidate`、`conservative`、`uncertainties`、`fallback_reasons`。有 `web` 时检查项目、版本、依赖链、原生动作、未映射文件及风险。`repository` 中的空列表表示建议全仓。零候选、工具不可用、发现缺口与旧报告都不能证明无需验证。
 - 普通查询不执行仓库代码。仅在可信工作树按需使用 `--collect-python` 或 `--collect-playwright` 核对原生清单。新增或删除、配置变化、切换工作树或结果可疑时重新选择，必要时加 `--verify`。清单和构建命中均不能用作测试通过证据。
 
