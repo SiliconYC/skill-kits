@@ -9,6 +9,7 @@
         "tenet/tenet-repository-test-gate/**",
         "tenet/tenet-git-branch-workflow/SKILL.md",
         "tenet/tenet-github-repo-init/SKILL.md",
+        "tenet/tenet-test-architecture/**",
         "tenet/tenet-react-testing/SKILL.md",
         "tenet/tenet-python-testing/SKILL.md",
         "tests/verify-launcher.test.cjs"

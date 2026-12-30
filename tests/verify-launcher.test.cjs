@@ -65,6 +65,14 @@ test('跨仓库验证级别和回执约束原样转交可信入口', () => {
   }
 })
 
+test('统一模式和诊断入口保持各自的工作树参数', () => {
+  const { argv } = launch(['verify', '--mode', 'audit']).calls[0]
+  assert.deepEqual(argv.slice(-4), ['--mode', 'audit', '--staged', '--progress'])
+  const diag = launch(['diagnose', '--run-id', 'abc']).calls[0].argv
+  assert.deepEqual(diag.slice(-5), ['diagnose', '--root', path.join(root, '测试 工作树'), '--run-id', 'abc'])
+  assert.equal(launch(['diagnose', '--root', 'other']).code, 2)
+})
+
 test('日常查询与原有网页动作保留原义，拒绝改写工作树', () => {
   assert.deepEqual(launch(['select']).calls[0].argv.slice(-2), ['--base', 'HEAD'])
   const check = launch(['check', '--changed', 'src/游戏.ts']).calls[0].argv
@@ -78,7 +86,7 @@ test('日常查询与原有网页动作保留原义，拒绝改写工作树', ()
 
 test('参与提交验证的 Skill 身份与文内相对链接有效', () => {
   const skills = ['tenet-git-branch-workflow', 'tenet-github-repo-init', 'tenet-python-testing',
-    'tenet-react-testing', 'tenet-repository-test-gate', 'vitro-python-testing', 'vitro-test-scope']
+    'tenet-test-architecture', 'tenet-react-testing', 'tenet-repository-test-gate', 'vitro-python-testing', 'vitro-test-scope']
   for (const name of skills) {
     const dir = path.join(root, name.split('-')[0], name)
     const body = readFileSync(path.join(dir, 'SKILL.md'), 'utf8')

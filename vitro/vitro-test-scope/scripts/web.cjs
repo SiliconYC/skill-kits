@@ -14,20 +14,22 @@ function tool(name, fallback) {
 function run(argv) {
   const verb = argv.shift() || 'plan'
   const execute = ['quick', 'check', 'build', 'publish', 'gate'].includes(verb)
-  if (!execute && !['select', 'plan', 'verify'].includes(verb)) {
-    throw Error('用法 pnpm scope verify [--plan | --check 回执编号] [--tier auto|affected|audit] 或 pnpm scope <select|plan|quick|check|build|publish|gate> [--changed 相对路径 | --base HEAD | --target 目标]')
+  if (!execute && !['select', 'plan', 'verify', 'diagnose'].includes(verb)) {
+    throw Error('用法 pnpm scope verify [--plan | --check 回执编号] [--mode auto|affected|audit] 或 pnpm scope diagnose [--limit 数量 | --run-id 编号] 或 pnpm scope <select|plan|quick|check|build|publish|gate> [--changed 相对路径 | --base HEAD | --target 目标]')
   }
   if (argv[0] === '--') argv.shift()
   if (argv.some(arg => /^--(?:root|run)(=|$)/.test(arg) || (execute && /^--stage(=|$)/.test(arg))))
     throw Error('工作树由当前目录确定，执行与阶段由 pnpm scope 后的子命令确定。')
   const win = process.platform === 'win32'
   const python = tool('VITRO_SCOPE_PYTHON', join(homedir(), '.conda', 'envs', 'vt', win ? 'python.exe' : 'bin/python'))
-  const selector = tool('VITRO_SCOPE_CLI', win ? 'D:/02-Coding/vitro_union/lab/孵化器/测试范围筛选器/__main__.py' : '')
-  const command = verb === 'verify' ? 'verify' : verb === 'select' ? 'select' : 'web'
+  const base = 'D:/02-Coding/vitro_union/lab/孵化器/'
+  const current = base + '本地持续集成/__main__.py'
+  const selector = tool('VITRO_SCOPE_CLI', win ? (existsSync(current) ? current : base + '测试范围筛选器/__main__.py') : '')
+  const command = ['verify', 'select', 'diagnose'].includes(verb) ? verb : 'web'
   if (command === 'verify') {
     if (!argv.includes('--staged')) argv.push('--staged')
     if (!argv.includes('--progress')) argv.push('--progress')
-  } else if (!argv.some(arg => /^--(?:base|changed|changes-file|target)(=|$)/.test(arg))) {
+  } else if (command !== 'diagnose' && !argv.some(arg => /^--(?:base|changed|changes-file|target)(=|$)/.test(arg))) {
     argv.push('--base', 'HEAD')
   }
   if (execute) argv.push('--stage', verb, '--run', '--progress')
