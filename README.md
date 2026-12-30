@@ -14,6 +14,8 @@
 | 编写测试与组织验收 | [测试规范](tenet/tenet-python-testing/SKILL.md) | [测试规范](tenet/tenet-react-testing/SKILL.md) |
 | 组织组件与公开入口 | [内聚组件](tenet/tenet-python-component-layout/SKILL.md) | [内聚组件](tenet/tenet-react-component-layout/SKILL.md) |
 
+提交前由 Agent 按[仓库测试门禁](tenet/tenet-repository-test-gate/SKILL.md)调用本机 `verify --staged`，取得实际结果并核验回执。Python 和 React 分别保留各自的测试设计与验收规范。
+
 ## Vitro 公共工具
 
 | 任务 | Skill |
@@ -23,6 +25,6 @@
 | 提交前提醒与手动巡检 | [vitro-review-manual-scope](vitro/vitro-review-manual-scope/SKILL.md) |
 | 显式使用 AI 工具箱 | [vitro-ai-toolbox](vitro/vitro-ai-toolbox/SKILL.md) |
 | 选择 Tabler 图标 | [vitro-tabler-svg-search](vitro/vitro-tabler-svg-search/SKILL.md) |
-| 跨仓库选择测试、核对 Web 构建 | [vitro-test-scope](vitro/vitro-test-scope/SKILL.md) |
+| 跨仓库选择测试、核对 Web 构建与提交验证 | [vitro-test-scope](vitro/vitro-test-scope/SKILL.md) |
 | 筛选并执行 Python 测试 | [vitro-python-testing](vitro/vitro-python-testing/SKILL.md) |
 | C++ 构建与测速 | [vitro-cpp-service](vitro/vitro-cpp-service/SKILL.md) |

@@ -1,9 +1,9 @@
 ---
 name: vitro-test-scope
-description: 在 lab 或其他仓库为 Python、JavaScript、TypeScript、React、Three.js、Node、pnpm 项目选择测试、核对受影响版本、按需构建或排查重复安装、预览与打包时使用。覆盖混合仓库、资源、路由和配置变更。
+description: 在 lab 或其他仓库选择 Python、JavaScript、TypeScript、React、Three.js、Node 和 pnpm 测试，按需构建，提交前自动验证 Git 暂存区并核对本轮回执。覆盖混合仓库、资源、路由、配置与构建复用。
 ---
 
-# 按变更选择测试与构建
+# 按变更选择测试、构建与提交验证
 
 ## 先选范围
 
@@ -18,6 +18,21 @@ $解释器 = "$HOME/.conda/envs/vt/python.exe"
 - 指定本轮改动的实际路径，重复 `--changed` 可包含源码、资源、测试、配置、删除和改名前后的路径。也可用 `--base HEAD` 比对 Git 或用 `--changes-file` 提供清单。Git 不包含被忽略且未跟踪的文件。报告出现 `local_untracked` 时检查未纳管的本地留痕，必要时用 `--base HEAD --include-local` 复核。
 - 检查 `candidate`、`conservative`、`uncertainties`、`fallback_reasons`。有 `web` 时检查项目、版本、依赖链、原生动作、未映射文件及风险。`repository` 中的空列表表示建议全仓。零候选、工具不可用、发现缺口与旧报告都不能证明无需验证。
 - 普通查询不执行仓库代码。仅在可信工作树按需使用 `--collect-python` 或 `--collect-playwright` 核对原生清单。新增或删除、配置变化、切换工作树或结果可疑时重新选择，必要时加 `--verify`。清单和构建命中均不能用作测试通过证据。
+
+## 提交前主动运行
+
+在允许执行代码的目标工作树中，Agent 按 `tenet-repository-test-gate` 仅暂存本次修改，用同一可信入口运行以下步骤。`verify` 内部对暂存内容重新选择，无须再传 `--base`、`--changed` 或旧报告。普通新仓库可直接调用，不要求有 `scope` 脚本、专用配置或 Git 钩子。
+
+```powershell
+$入口 = @('-I', '-B', '-X', 'utf8', $工具, 'verify', '--root', '.', '--staged')
+$结果 = & $解释器 @入口 --progress | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$结果.ok_to_commit) { throw ($结果 | ConvertTo-Json -Depth 6) }
+$结果 | ConvertTo-Json -Depth 8
+```
+
+核对 `status`、`actions`、`issues`、`notes`、`snapshot`，补齐项目另行要求的验收。紧邻提交执行 `& $解释器 @入口 --check $结果.run_id`，要求退出码为零、`status=confirmed`、`ok_to_commit=true`。已接入的仓库也可以从头到尾使用 `pnpm --silent scope verify` 和 `pnpm --silent scope verify --check 回执编号`。提交已核对的索引。修改或重新暂存后重新验证。
+
+`--plan` 只预览。`docs_only` 没有执行测试。`needs_review`、`blocked`、`failed` 或缺少回执时按门禁调查，禁止当作通过。使用 `--output` 时看 `verification_status` 和实际报告。Python 解释器、补查用例、全仓授权见 `vitro-python-testing`。
 
 ## 执行与交付
 

@@ -10,6 +10,21 @@
 
 **`select` 不运行测试用例，原生收集会加载项目代码、夹具和插件。** 动态关系需要补查。Web 项目显式执行的 `web --run` 见 `vitro-test-scope`，不能用它替代 Python 测试。
 
+## 暂存后的自动验证
+
+在可信目标根目录调用可信入口，`$工具` 指向上述 `__main__.py`，`$解释器` 是按环境规范选定的绝对路径。工具与目标解释器不同时分别指定。以下示例中的补查路径须换为实际项目内的相关测试。
+
+```powershell
+$入口 = @('-I', '-B', '-X', 'utf8', $工具, 'verify', '--root', '.', '--staged', '--python', $解释器)
+& $解释器 @入口 --plan
+$验证 = & $解释器 @入口 --pytest '组件/tests' --progress | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$验证.ok_to_commit) { throw ($验证 | ConvertTo-Json -Depth 6) }
+$验证.actions
+& $解释器 @入口 --check $验证.run_id
+```
+
+普通项目先不加 `--pytest`。确认实际范围、失败和其它门禁，再紧邻提交执行最后一步，核验退出码、`status=confirmed` 及 `ok_to_commit`。若工作树、暂存区或环境变化，按新快照复验。
+
 ## 二、使用方法
 
 以下 PowerShell 示例从目标仓库根执行。从其他位置调用时把 `$项目` 设为目标根的绝对路径，`--changed` 仍相对该根。部署不同则替换工具位置，筛选器只需 Python 3.11 或更高版本。

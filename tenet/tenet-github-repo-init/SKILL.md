@@ -70,7 +70,7 @@ docs/superpowers
 
 ```
 
-- 完成 `.gitignore` 的新建或补齐后，将其提交（`git commit -m "chore: 初始化 .gitignore 屏蔽规则"`）并同步推送到远端 `main` 分支。
+- 完成 `.gitignore` 的新建或补齐后，只暂存本次文件，按 `tenet-repository-test-gate` 主动运行 `verify --staged` 并核对结果。尚无业务代码和测试时，确认 `git-check` 已运行或自行补做 `git diff --cached --check`。再用 `git check-ignore -v` 核实代表性路径，明确记录初始化检查。核验后提交并同步推送到远端 `main` 分支。
 
 ### 第三步：检查并创建 `dev` 分支
 

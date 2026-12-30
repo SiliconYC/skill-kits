@@ -1,6 +1,6 @@
 ---
 name: vitro-python-testing
-description: 在 lab 或其他项目为 Python 变更筛选相关测试、分析 Git 差异的影响范围和实施精准测试时使用。
+description: 在 lab 或其他项目为 Python 变更筛选和运行相关测试，提交前自动验证 Git 暂存区，处理原生收集、解释器、全仓授权和失败。
 ---
 
 # Python 测试规范
@@ -41,7 +41,13 @@ description: 在 lab 或其他项目为 Python 变更筛选相关测试、分析
 
 在目标项目环境执行合并补查结果后的相关测试。若选择后又有相关改动，先重新筛选。区分筛选结果、收集观察和实际测试结果。
 
-### 4. 判定验收结果
+### 4. 提交前自动运行
+
+只暂存本次交付内容。按 `tenet-repository-test-gate` 和 `vitro-test-scope` 主动调用 `verify --staged`。在 `tenet-python-env-selection` 规定的环境执行，必要时用 `--python` 指定目标解释器的绝对路径，复核回执时同样指定。自动选择在本次暂存快照中重新进行。检查报告里的 `python`、`selection`、`actions` 和实际退出码。
+
+用可重复的 `--pytest` 补充已核实的相关测试文件或子目录，保留静态候选。出现全仓建议、候选不清或动态消费方过多时，先调查再补查。仅获用户明确授权后才可用 `--allow-full-python`。混合项目还需核对网页动作。紧邻提交按 `--check` 复核本轮 `run_id`，不得用手工编辑的报告代替。
+
+### 5. 判定验收结果
 
 相关验证通过、无已知相关阻断问题，即可判定本次测试验收通过。
 

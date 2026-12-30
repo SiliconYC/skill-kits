@@ -1,0 +1,80 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { readFileSync, existsSync } = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+
+const root = path.resolve(__dirname, '..')
+const script = readFileSync(path.join(root, 'vitro/vitro-test-scope/scripts/web.cjs'), 'utf8')
+
+function launch(args, status = 0) {
+  const calls = []
+  const target = path.join(root, '测试 工作树')
+  const proc = {
+    env: { VITRO_SCOPE_PYTHON: process.execPath, VITRO_SCOPE_CLI: __filename },
+    argv: ['node', ...args],
+    platform: process.platform,
+    cwd: () => target,
+  }
+  vm.runInNewContext(script, {
+    process: proc,
+    console: { error() {} },
+    require(name) {
+      if (name !== 'node:child_process') return require(name)
+      return {
+        spawnSync(file, argv, options) {
+          calls.push({ file, argv: Array.from(argv), options })
+          return { status }
+        },
+      }
+    },
+  })
+  return { calls, code: proc.exitCode, target }
+}
+
+test('提交验证只使用当前工作树，保留退出码并将标准流交给调用方', () => {
+  const { calls, code, target } = launch(['verify', '--', '--output', '结果.json'], 4)
+  assert.equal(code, 4)
+  assert.equal(calls.length, 1)
+  const { file, argv, options } = calls[0]
+  assert.equal(file, process.execPath)
+  assert.deepEqual(argv, ['-I', '-B', '-X', 'utf8', __filename, 'verify', '--root', target,
+    '--output', '结果.json', '--staged', '--progress'])
+  assert.equal(options.shell, false)
+  assert.equal(options.stdio, 'inherit')
+})
+
+test('核验和预览不会附加工作树比较基准或重复执行开关', () => {
+  for (const args of [['--check', 'receipt'], ['--plan']]) {
+    const { calls } = launch(['verify', '--staged', '--progress', ...args])
+    const argv = calls[0].argv
+    assert.equal(argv.filter(x => x === '--staged').length, 1)
+    assert.equal(argv.filter(x => x === '--progress').length, 1)
+    assert.ok(args.every(x => argv.includes(x)))
+    assert.ok(!argv.includes('--base') && !argv.includes('--run'))
+  }
+})
+
+test('日常查询与原有网页动作保留原义，拒绝改写工作树', () => {
+  assert.deepEqual(launch(['select']).calls[0].argv.slice(-2), ['--base', 'HEAD'])
+  const check = launch(['check', '--changed', 'src/游戏.ts']).calls[0].argv
+  assert.deepEqual(check.slice(-6), ['--changed', 'src/游戏.ts', '--stage', 'check', '--run', '--progress'])
+  for (const args of [['verify', '--root=elsewhere'], ['verify', '--run'], ['plan', '--run'], ['unknown']]) {
+    const { calls, code } = launch(args)
+    assert.equal(code, 2)
+    assert.equal(calls.length, 0)
+  }
+})
+
+test('参与提交验证的 Skill 身份与文内相对链接有效', () => {
+  const skills = ['tenet-git-branch-workflow', 'tenet-github-repo-init', 'tenet-python-testing',
+    'tenet-react-testing', 'tenet-repository-test-gate', 'vitro-python-testing', 'vitro-test-scope']
+  for (const name of skills) {
+    const dir = path.join(root, name.split('-')[0], name)
+    const body = readFileSync(path.join(dir, 'SKILL.md'), 'utf8')
+    assert.equal(/^name:\s*(\S+)\s*$/m.exec(body)?.[1], name)
+    for (const [, link] of body.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+      if (!/^[a-z]+:|^\//i.test(link)) assert.ok(existsSync(path.resolve(dir, link)), name + ' → ' + link)
+    }
+  }
+})
