@@ -9,7 +9,7 @@ description: 在 lab 或其他仓库选择 Python、JavaScript、TypeScript、Re
 
 ## 先选范围
 
-在支持的项目中，运行测试或决定是否构建前，先用受信任的 `lab` 中的筛选器查询目标工作树。混合改动一起提交给筛选器，再分别按技术栈验收。检查目标仓库的 `AGENTS.md`、门禁和本次授权。Python 同时遵守 `vitro-python-testing`，不能自行启动全仓测试。
+在支持的项目中，运行测试或决定是否构建前，先用受信任的 `lab` 中的本地持续集成查询目标工作树。混合改动一次传给 `select`，再分别按技术栈验收。检查目标仓库的 `AGENTS.md`、门禁和本次授权。Python 同时遵守 `vitro-python-testing`，不能自行启动全仓测试。
 
 ```powershell
 $工具 = 'D:/02-Coding/vitro_union/lab/孵化器/本地持续集成/__main__.py'
