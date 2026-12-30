@@ -4,7 +4,7 @@ const { readFileSync, existsSync } = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 
-const root = path.resolve(__dirname, '..')
+const root = __dirname
 const script = readFileSync(path.join(root, 'vitro/vitro-test-scope/scripts/web.cjs'), 'utf8')
 
 function launch(args, status = 0) {
@@ -94,5 +94,28 @@ test('参与提交验证的 Skill 身份与文内相对链接有效', () => {
     for (const [, link] of body.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
       if (!/^[a-z]+:|^\//i.test(link)) assert.ok(existsSync(path.resolve(dir, link)), name + ' → ' + link)
     }
+  }
+})
+
+test('飞将同步要求顶层目录是技能系列，仓库元数据 .cm 除外', () => {
+  const files = require('node:child_process').execFileSync('git', ['ls-files', '-z'], {
+    cwd: root, encoding: 'utf8'
+  }).split('\0').filter(Boolean)
+  const series = new Set()
+  const children = new Set()
+  for (const file of files) {
+    const parts = file.split('/')
+    if (parts.length < 2 || parts[0] === '.cm') continue
+    series.add(parts[0])
+    if (parts.length >= 3) children.add(parts[0] + '/' + parts[1])
+  }
+  assert.ok(series.size)
+  for (const name of series) {
+    assert.ok([...children].some(dir => dir.startsWith(name + '/')), name)
+  }
+  for (const dir of children) {
+    const [name, skill] = dir.split('/')
+    assert.ok(skill.startsWith(name + '-'), dir)
+    assert.ok(files.includes(dir + '/SKILL.md'), dir)
   }
 })

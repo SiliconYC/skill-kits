@@ -12,9 +12,10 @@
         "tenet/tenet-test-architecture/**",
         "tenet/tenet-react-testing/SKILL.md",
         "tenet/tenet-python-testing/SKILL.md",
-        "tests/verify-launcher.test.cjs"
+        "tests/**",
+        "verify-launcher.test.cjs"
       ],
-      "argv": ["node", "--test", "tests/verify-launcher.test.cjs"]
+      "argv": ["node", "--test", "verify-launcher.test.cjs"]
     }
   ]
 }
