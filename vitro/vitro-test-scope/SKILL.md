@@ -42,7 +42,7 @@ $结果 | ConvertTo-Json -Depth 8
 
 ### 核对日常声明与诊断
 
-`daily.inputs` 只适用于已定位的单个受跟踪脚本或样式修改。启用后核对 `impact.audit_reason`、`impact.deferred` 和 `impact.node_deferred`。可选 `daily.nodeFallback` 用包内同目录的 `*.daily.test.mjs` 缩小 Node 包级兜底，保留关联、必跑及识别到的读源测试。只有同时声明独立专项与完整流程的原生规格才参与。首次即可按声明执行。不能排除动态依赖时使用 `--tier affected` 或显式关联。
+`daily.inputs` 只适用于已定位的单个受跟踪脚本或样式修改。启用后核对 `impact.audit_reason`、`impact.deferred` 和 `impact.node_deferred`。可选 `daily.nodeFallback` 用包内同目录的 `*.daily.test.mjs` 缩小 Node 包级兜底，保留关联、必跑、直接读源和实际读到改动文件的测试。间接调用文件接口的助手首次仍要检查，只有成功采集到测试入口、工具和环境相同且两棵树除本轮文件外完全相同，才可以复用间接读取记录。分开报告首次和复用耗时。只有同时声明独立专项与完整流程的原生规格才参与。首次即可按声明执行。不能排除动态依赖时使用 `--tier affected` 或显式关联。
 
 按 `quality.slowest_ms` 查耗时，结合 `traces` 中的页面、文件读取和 `mapped.entryLines` 分析。可选 `daily.sourceMaps` 指向仓库内忽略目录，映射按生产脚本摘要保存，禁止随站发布。缺失轨迹不能用来排除测试。审计按相同暂存树比较浏览器身份和 Node 文件，分别核对建议外的失败及未运行项。
 
