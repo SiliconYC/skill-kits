@@ -34,6 +34,6 @@ if ($LASTEXITCODE -ne 0 -or !$核对.ok_to_commit -or $核对.status -ne 'confir
 
 ## 模式和耗时诊断
 
-`verify` 是唯一提交验证动词。默认 `--mode auto` 日常验证，`--mode affected` 执行完整受影响范围，`--mode audit` 在此基础上对照快速方案。旧 `--tier` 和旧目录 `孵化器/测试范围筛选器` 继续兼容，不要混用两个模式参数。回执仍读 `tier`。
+`verify` 是唯一提交验证动词。默认 `--mode auto` 日常验证，`--mode affected` 执行完整受影响范围，`--mode audit` 在此基础上对照快速方案。兼容参数 `--tier`，不要混用两个模式参数。回执仍读 `tier`。
 
-在同一工作树执行 `& $解释器 -I -B -X utf8 $工具 diagnose --root . --limit 5`，指定本轮可追加 `--run-id 编号`。新版启动器可用 `pnpm scope diagnose`。未同步启动器时直接用 Python。只读历史，不执行验证。查看 `performance` 的队列、慢动作、慢例和同组趋势。默认 25 秒，`.test-verify.json` 可设 `budgetSeconds` 为 1 至 45 的整数。超过 45 秒暂停提交，定位、处置并记录原因。遇到通用误判按工具目录的 `维护指南.md` 主动修复并补回归。
+在同一工作树执行 `& $解释器 -I -B -X utf8 $工具 diagnose --root . --limit 5`，指定本轮可追加 `--run-id 编号`。新版启动器可用 `pnpm scope diagnose`。未同步启动器时直接用 Python。只读历史，不执行验证。查看 `performance` 的队列、慢动作、慢例和同组趋势。默认 25 秒，`.test-verify.json` 可设 `budgetSeconds` 为 1 至 45 的整数。实际处理超过 45 秒（不含排队）暂停提交，定位、处置并记录原因。遇到通用误判按工具目录的 `维护指南.md` 主动修复并补回归。

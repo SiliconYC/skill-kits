@@ -24,7 +24,7 @@ function run(argv) {
   const python = tool('VITRO_SCOPE_PYTHON', join(homedir(), '.conda', 'envs', 'vt', win ? 'python.exe' : 'bin/python'))
   const base = 'D:/02-Coding/vitro_union/lab/孵化器/'
   const current = base + '本地持续集成/__main__.py'
-  const selector = tool('VITRO_SCOPE_CLI', win ? (existsSync(current) ? current : base + '测试范围筛选器/__main__.py') : '')
+  const selector = tool('VITRO_SCOPE_CLI', win ? current : '')
   const command = ['verify', 'select', 'diagnose'].includes(verb) ? verb : 'web'
   if (command === 'verify') {
     if (!argv.includes('--staged')) argv.push('--staged')

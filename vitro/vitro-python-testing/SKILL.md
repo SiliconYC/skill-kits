@@ -5,7 +5,7 @@ description: 在 lab 或其他项目为 Python 变更筛选和运行相关测试
 
 # Python 测试规范
 
-新建或维护测试、调整门禁、发现慢测时先按 [tenet-test-architecture](../../tenet/tenet-test-architecture/SKILL.md) 设计和改进。超过 45 秒暂停提交，定位原因并记录处置。
+新建或维护测试、调整门禁、发现慢测时先按 [tenet-test-architecture](../../tenet/tenet-test-architecture/SKILL.md) 设计和改进。实际处理超过 45 秒（不含排队）暂停提交，定位原因并记录处置。
 
 ## 一、基本原则
 

@@ -7,7 +7,7 @@ const vm = require('node:vm')
 const root = __dirname
 const script = readFileSync(path.join(root, 'vitro/vitro-test-scope/scripts/web.cjs'), 'utf8')
 
-function launch(args, status = 0) {
+function launch(args, status = 0, windowsDefault = false) {
   const calls = []
   const target = path.join(root, '测试 工作树')
   const proc = {
@@ -16,10 +16,16 @@ function launch(args, status = 0) {
     platform: process.platform,
     cwd: () => target,
   }
+  if (windowsDefault) {
+    proc.platform = 'win32'
+    delete proc.env.VITRO_SCOPE_CLI
+  }
   vm.runInNewContext(script, {
     process: proc,
     console: { error() {} },
     require(name) {
+      if (windowsDefault && name === 'node:path') return path.win32
+      if (windowsDefault && name === 'node:fs') return { existsSync: () => true }
       if (name !== 'node:child_process') return require(name)
       return {
         spawnSync(file, argv, options) {
@@ -118,4 +124,12 @@ test('飞将同步要求顶层目录是技能系列，仓库元数据 .cm 除外
     assert.ok(skill.startsWith(name + '-'), dir)
     assert.ok(files.includes(dir + '/SKILL.md'), dir)
   }
+})
+
+test('Windows 默认使用本地持续集成，排队和动作时限分别传递', () => {
+  const args = ['--queue-timeout', '15', '--timeout', '3600']
+  const { calls, code } = launch(['verify', ...args], 0, true)
+  assert.equal(code, 0)
+  assert.equal(calls[0].argv[4], 'D:/02-Coding/vitro_union/lab/孵化器/本地持续集成/__main__.py')
+  assert.deepEqual(calls[0].argv.slice(8,12), args)
 })

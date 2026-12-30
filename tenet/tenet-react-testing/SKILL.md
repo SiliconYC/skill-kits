@@ -5,7 +5,7 @@ description: 为 React 页面、组件或自定义 Hook 设计、编写、维护
 
 # React 测试规范
 
-新建或维护测试、调整门禁、发现慢测时先按 [tenet-test-architecture](../tenet-test-architecture/SKILL.md) 设计和改进。超过 45 秒暂停提交，定位原因并记录处置。
+新建或维护测试、调整门禁、发现慢测时先按 [tenet-test-architecture](../tenet-test-architecture/SKILL.md) 设计和改进。实际处理超过 45 秒（不含排队）暂停提交，定位原因并记录处置。
 
 先写清用户做了什么、应看到什么、外部应收到什么，以及失败或取消时哪些事绝不能发生。修复缺陷时，优先构造能在修复前复现问题、修复后通过的用例。
 

@@ -5,7 +5,7 @@ description: 用于 Python 测试代码与测试数据的创建、维护和组�
 
 # Python 测试规范
 
-新建或维护测试、调整门禁、发现慢测时先按 [tenet-test-architecture](../tenet-test-architecture/SKILL.md) 设计和改进。超过 45 秒暂停提交，定位原因并记录处置。
+新建或维护测试、调整门禁、发现慢测时先按 [tenet-test-architecture](../tenet-test-architecture/SKILL.md) 设计和改进。实际处理超过 45 秒（不含排队）暂停提交，定位原因并记录处置。
 
 ## 核心原则
 
