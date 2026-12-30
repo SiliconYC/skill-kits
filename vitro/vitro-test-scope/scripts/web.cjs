@@ -15,7 +15,7 @@ function run(argv) {
   const verb = argv.shift() || 'plan'
   const execute = ['quick', 'check', 'build', 'publish', 'gate'].includes(verb)
   if (!execute && !['select', 'plan', 'verify'].includes(verb)) {
-    throw Error('用法 pnpm scope verify [--plan | --check 回执编号] 或 pnpm scope <select|plan|quick|check|build|publish|gate> [--changed 相对路径 | --base HEAD | --target 目标]')
+    throw Error('用法 pnpm scope verify [--plan | --check 回执编号] [--tier auto|affected|audit] 或 pnpm scope <select|plan|quick|check|build|publish|gate> [--changed 相对路径 | --base HEAD | --target 目标]')
   }
   if (argv[0] === '--') argv.shift()
   if (argv.some(arg => /^--(?:root|run)(=|$)/.test(arg) || (execute && /^--stage(=|$)/.test(arg))))

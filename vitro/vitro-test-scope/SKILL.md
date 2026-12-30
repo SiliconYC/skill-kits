@@ -32,6 +32,8 @@ $结果 | ConvertTo-Json -Depth 8
 
 核对 `status`、`actions`、`issues`、`notes`、`snapshot`，补齐项目另行要求的验收。紧邻提交执行 `& $解释器 @入口 --check $结果.run_id`，要求退出码为零、`status=confirmed`、`ok_to_commit=true`。已接入的仓库也可以从头到尾使用 `pnpm --silent scope verify` 和 `pnpm --silent scope verify --check 回执编号`。提交已核对的索引。修改或重新暂存后重新验证。
 
+默认 `--tier auto` 可对有可靠证据的 Web 修改按原生用例选测。检查 `impact.summary`、`case_check`、`file_check`。选择依据不清时使用 `--tier affected`。接入或调整选测规则、调查漏选时使用 `--tier audit`，检查 `outside_proposal` 与未执行的后续动作。审计受阻时先排查原因，修复后再审计。项目完整门禁独立保留。
+
 `--plan` 只预览。`docs_only` 没有执行测试。`needs_review`、`blocked`、`failed` 或缺少回执时按门禁调查，禁止当作通过。使用 `--output` 时看 `verification_status` 和实际报告。Python 解释器、补查用例、全仓授权见 `vitro-python-testing`。
 
 ## 执行与交付

@@ -55,6 +55,16 @@ test('核验和预览不会附加工作树比较基准或重复执行开关', ()
   }
 })
 
+test('跨仓库验证级别和回执约束原样转交可信入口', () => {
+  for (const tier of ['auto', 'affected', 'audit']) {
+    for (const extra of [[], ['--check', 'verified']]) {
+      const { argv, options } = launch(['verify', '--tier', tier, ...extra]).calls[0]
+      assert.deepEqual(argv.slice(-4 - extra.length), ['--tier', tier, ...extra, '--staged', '--progress'])
+      assert.equal(options.shell, false)
+    }
+  }
+})
+
 test('日常查询与原有网页动作保留原义，拒绝改写工作树', () => {
   assert.deepEqual(launch(['select']).calls[0].argv.slice(-2), ['--base', 'HEAD'])
   const check = launch(['check', '--changed', 'src/游戏.ts']).calls[0].argv

@@ -24,6 +24,9 @@ if ($LASTEXITCODE -ne 0 -or !$核对.ok_to_commit -or $核对.status -ne 'confir
 ```
 
 - 全程用同一入口。已有 `scope` 脚本的仓库也可依次用 `pnpm --silent scope verify` 和 `pnpm --silent scope verify --check 回执编号`。未接入的新仓库直接执行上面的命令。
+- 快速验证由同一入口的默认 `--tier auto` 触发。Agent 要执行命令并读回结果。工具不会注册系统 Git 钩子。旧版 `pnpm scope` 启动器还没有 `verify` 时，直接使用可信的 Python 入口。
+- 需要宽范围对照时执行 `& $解释器 @入口 --tier audit --progress` 或 `pnpm --silent scope verify --tier audit`。看 `impact.summary` 的 `mode`、`proposed`、`scheduled`、`outside_unpassed`，核对各步的 `case_check` 和 `file_check`。有遗漏先调查，不能用普通验证绕过。审计通过后用最新的 `run_id` 复核，可同时加 `--tier audit` 指定所需凭据。
+- 仅需恢复精简前的原范围可传 `--tier affected`。它和审计均不会将局部结果自动升级成全仓证明。
 - `--plan` 只预览。使用 `--output` 时将完整结果保存在仓库外或已被 Git 忽略的本地留痕中，读取摘要的 `verification_status`、`ok_to_commit` 及报告文件。普通 `select` 和日常的 `quick` 都不能产生提交回执。
 - 验证会运行仓库代码。不要使用目标仓库里来源不明的工具副本，不擅自安装依赖、不自动发布、不把命令写入 Git 钩子。
 - Python 相关补查可重复传入 `--pytest 相对路径`。全仓运行只在得到明确授权后加 `--allow-full-python`。混合项目分别核对各技术栈证据。
