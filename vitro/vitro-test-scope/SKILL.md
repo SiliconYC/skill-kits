@@ -23,7 +23,7 @@ $解释器 = "$HOME/.conda/envs/vt/python.exe"
 
 按版仓库将暂存路径、原生登记与筛选结果交叉核对，检查下游版本及合集。图过期时先修正。核对每次必跑目标是否遮蔽局部检查。通用 `--mode audit` 只对照原受影响范围，需要全量证据时另跑仓库完整入口。解析缓存只复用相同输入的静态结果，引用目标、实际交付文件和本次执行结果仍要核实。
 
-查看 `impact.baseline`、`impact.deferred`、`impact.summary` 和动作的 `traces`。对照 `setup`、`case`、`page` 阶段的脚本记录、资源和部分页面操作。观察到页面调用无法证明某项断言只依赖哪个值。多文件或生成页一起变更时保留原范围。完整受影响范围用 `--mode affected`，同一暂存树对照用 `--mode audit`。 仅消费固定内联脚本的构建可声明 `scriptInputs`，先证明没有其它读取。
+查看 `impact.baseline`、`impact.deferred`、`impact.summary` 和动作的 `traces`。对照 `setup`、`case`、`page` 阶段的脚本记录、资源和部分页面操作。观察到页面调用无法证明某项断言只依赖哪个值。基于单函数轨迹的选测不扩展到多文件或生成页。独立声明的 `daily` 可合并多个符合条件的输入。完整受影响范围用 `--mode affected`，同一暂存树对照用 `--mode audit`。 仅消费固定内联脚本的构建可声明 `scriptInputs`，先证明没有其它读取。
 
 ## 提交前主动运行
 
@@ -62,3 +62,7 @@ $结果 | ConvertTo-Json -Depth 8
 `verify` 是唯一提交验证动词。默认 `--mode auto` 日常验证，`--mode affected` 执行完整受影响范围，`--mode audit` 在此基础上对照快速方案。旧 `--tier` 和旧目录 `孵化器/测试范围筛选器` 继续兼容，不要混用两个模式参数。回执仍读 `tier`。
 
 在同一工作树执行 `& $解释器 -I -B -X utf8 $工具 diagnose --root . --limit 5`，指定本轮可追加 `--run-id 编号`。新版启动器可用 `pnpm scope diagnose`。未同步启动器时直接用 Python。只读历史，不执行验证。查看 `performance` 的队列、慢动作、慢例和同组趋势。默认 25 秒，`.test-verify.json` 可设 `budgetSeconds` 为 1 至 45 的整数。超过 45 秒暂停提交，定位、处置并记录原因。遇到通用误判按工具目录的 `维护指南.md` 主动修复并补回归。
+
+## 全局输入
+
+仅默认自动模式尝试缩小全局检查。查看 `global_analysis`。单独修改根目录 `tsconfig*.json` 的受支持诊断开关、两版都显式 `noEmit: true` 时，可运行声明的类型检查和必跑项目。pnpm 9 仅在局部 importer 变化、对应清单同时改动、安装锁一致、工作区和动作能定位时按包分析。根依赖、共享解析、构建语义、无法归类的配置仍需保留原门禁。用 `--mode affected` 核对未精简范围。
