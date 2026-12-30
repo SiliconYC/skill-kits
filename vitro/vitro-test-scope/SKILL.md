@@ -40,6 +40,12 @@ $结果 | ConvertTo-Json -Depth 8
 
 `--plan` 只预览。`docs_only` 没有执行测试。`needs_review`、`blocked`、`failed` 或缺少回执时按门禁调查，禁止当作通过。使用 `--output` 时看 `verification_status` 和实际报告。Python 解释器、补查用例、全仓授权见 `vitro-python-testing`。
 
+### 核对日常声明与诊断
+
+`daily.inputs` 只适用于已定位的单个受跟踪脚本或样式修改。启用后核对 `impact.audit_reason`、`impact.deferred` 和 `impact.node_deferred`。可选 `daily.nodeFallback` 用包内同目录的 `*.daily.test.mjs` 缩小 Node 包级兜底，保留关联、必跑及识别到的读源测试。只有同时声明独立专项与完整流程的原生规格才参与。首次即可按声明执行。不能排除动态依赖时使用 `--tier affected` 或显式关联。
+
+按 `quality.slowest_ms` 查耗时，结合 `traces` 中的页面、文件读取和 `mapped.entryLines` 分析。可选 `daily.sourceMaps` 指向仓库内忽略目录，映射按生产脚本摘要保存，禁止随站发布。缺失轨迹不能用来排除测试。审计按相同暂存树比较浏览器身份和 Node 文件，分别核对建议外的失败及未运行项。
+
 ## 执行与交付
 
 1. 对声明 `.test-scope.json` 的网页项目，先用 `web --stage quick` 或 `web --stage check` 预览本轮计划。仅对可信且已获准执行的项目加 `--run`。已接入的项目可用 `pnpm scope plan --stage check --changed 路径` 预览，`pnpm scope check --changed 路径` 会先重新选择再执行。
