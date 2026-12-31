@@ -8,6 +8,8 @@
 
 ## Tenet 开发规范
 
+新建大型系统或重构现有大型系统时，先按[成熟方案优先](tenet/tenet-reuse-first/SKILL.md)查证业内通行做法，确定哪些能力可以直接复用，哪些需要自研。
+
 | 任务 | Python | React |
 | --- | --- | --- |
 | 编写、重构与审查 | [通用规范](tenet/tenet-python-general/SKILL.md) | [通用规范](tenet/tenet-react-general/SKILL.md) |
