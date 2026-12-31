@@ -32,6 +32,15 @@ if ($LASTEXITCODE -ne 0 -or !$核对.ok_to_commit -or $核对.status -ne 'confir
 - Python 相关补查可重复传入 `--pytest 相对路径`。全仓运行只在得到明确授权后加 `--allow-full-python`。混合项目分别核对各技术栈证据。
 - 验证局部暂存时不能把工作目录里的未提交修复带进来。遇到不支持的隔离条件，使用独立工作树或可核实的等效原生入口，保护其他人的修改。仅确认最近一次成功的本机回执，有效期 15 分钟。失效时对真实提交内容重跑，不能复用旧的测试结论。
 
+## Python 首次验证范围过大
+
+当 Python 候选和保守文件的并集达到 100 份，或至少 30 份且占已知 Python 测试一半时，先读 `python_impact`。原始 `candidate`、`conservative` 供对照，`combined` 去重，`extra` 仅计保守新增，`catalog` 是已发现的测试文件数。查看 `hubs` 找出多条理由链经过的组件。文件数不代表用例数。
+
+- `mode=files` 给出静态建议。核对 `selected_files`、`chains`、`fixtures`、`dynamic` 和 `mandatory`。实际采用看验证报告的 `applied`，实际执行看 `actions`。新增的 `--pytest` 只做补查。默认按变更测试、直接消费者和间接消费者依次运行，含已识别 GUI 依赖的目录分进程。首个失败后检查未执行的后续动作。
+- `mode=review` 时查 `reason` 和 `unproven`。若仅保守范围大幅扩大，按提示核对静态候选并用 `--pytest` 补查。若候选已接近全仓或仍有不明入口，先核实变更边界、插件、共享夹具、外部读者和专项验收，必要时经授权按 `--mode affected` 验证。不得把 `needs_review`、空计划、预览或失败前已通过的部分当作提交许可。
+- `forecast_seconds` 取最近至多五次相同文件分组、成功且无复用的 pytest 动作耗时中位数，缺样本时为 `null`。预测和文件占比都不能用来跳过测试。实际处理超过 45 秒查 `diagnose`，排队另计。
+- 反射、运行时拼接、注解求值、插件注册和跨进程读取可能逃过静态推断。对这些入口补测。改变选测逻辑时用同树 `--mode audit` 对比失败清单，区分未执行与已通过。全仓测试仍须单独授权。
+
 ## 模式和耗时诊断
 
 `verify` 是唯一提交验证动词。默认 `--mode auto` 日常验证，`--mode affected` 执行完整受影响范围，`--mode audit` 在此基础上对照快速方案。兼容参数 `--tier`，不要混用两个模式参数。回执仍读 `tier`。

@@ -13,6 +13,8 @@ description: 用于 Python 测试代码与测试数据的创建、维护和组�
 
 按 `tenet-repository-test-gate` 在提交前主动执行 `verify --staged`，核对实际 pytest 入口、解释器和结果。用 `--pytest` 补充相关文件或子目录。不得把全仓建议、空候选或静态收集当成通过或全仓授权。测试前先按仓库约定选择变更范围。本机提供 `vitro-test-scope` 时先查询，Python 的原生收集、全仓授权和进程回收遵循 `vitro-python-testing`。
 
+首次跨组件验证出现 `python_impact` 时，对照变更测试、调用链、夹具和动态入口。按 `actions` 区分首个失败与未运行批次。测试用 `__new__` 绕过构造器时，检查新增依赖是否仍完整。
+
 ## 测试资产的维护
 
 - 所有测试代码与测试数据均可根据实际需要修改、移动或删除，不得无故操作。

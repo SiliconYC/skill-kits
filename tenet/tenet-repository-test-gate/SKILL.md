@@ -35,6 +35,8 @@ Node 用例级选测还要看 `impact.deferred` 与 `file_check.events`。延后
 
 由 Agent 主动执行，不依赖机器已安装提交钩子。具体调用和核验示例见[提交验证](references/verify.md)。测试失败必须调查原因，不得直接忽略。
 
+大型 Python 首轮验证先核实 [范围与复核条件](references/verify.md#python-首次验证范围过大)。查看 `python_impact.applied` 和实际动作。遇到 `needs_review` 先查共享依赖与隐式入口，不能直接改跑全仓。
+
 ## 仓库声明的日常范围
 
 当 `impact.effect.kind=declared-daily` 时，仓库已明确允许在专项通过后延后部分完整流程，首次即可生效。列明 `impact.deferred` 和 `impact.node_deferred` 的数量与未验证行为，区分本次实际通过和延后。不按次数或跨日强制对照。规格或环境改变会触发对照。失败或重试才通过时先排查，重新对照通过后恢复。

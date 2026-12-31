@@ -48,6 +48,8 @@ $结果 | ConvertTo-Json -Depth 8
 
 按 `quality.slowest_ms` 查耗时，结合 `traces` 中的页面、文件读取和 `mapped.entryLines` 分析。可选 `daily.sourceMaps` 指向仓库内忽略目录，映射按生产脚本摘要保存，禁止随站发布。缺失轨迹不能用来排除测试。审计按相同暂存树比较浏览器身份和 Node 文件，分别核对建议外的失败及未运行项。
 
+大型 Python 首次验证见 [文件级核查](references/cli.md#python-首次验证范围过大)。`select` 保留候选和保守清单。先读 `python_impact` 与 `verify --staged --plan`，核实补查项后运行实际验证。
+
 ## 执行与交付
 
 1. 对声明 `.test-scope.json` 的网页项目，先用 `web --stage quick` 或 `web --stage check` 预览本轮计划。仅对可信且已获准执行的项目加 `--run`。已接入的项目可用 `pnpm scope plan --stage check --changed 路径` 预览，`pnpm scope check --changed 路径` 会先重新选择再执行。

@@ -20,6 +20,15 @@
 - 已声明的多包项目可用 `direct: true` 的 `links` 以 `{name}` 在目录和测试文件间建立约定。核对 `web.widened` 和 `web.unmapped`，保留例外入口。普通新项目先使用已有原生脚本。
 - 完整说明及 JSON Schema 位于可信 lab 的 `孵化器/本地持续集成/资料/协议/提交验证.md`。开发时的 `select` 和 `web` 保持原义。`verify` 的 `policy` 描述静态选择的限制，实际自动验证单独查看 `ok_to_commit`、各动作状态和验收要求。
 
+## Python 首次验证范围过大
+
+当 Python 候选和保守文件的并集达到 100 份，或至少 30 份且占已知 Python 测试一半时，先读 `python_impact`。原始 `candidate`、`conservative` 供对照，`combined` 去重，`extra` 仅计保守新增，`catalog` 是已发现的测试文件数。查看 `hubs` 找出多条理由链经过的组件。文件数不代表用例数。
+
+- `mode=files` 给出静态建议。核对 `selected_files`、`chains`、`fixtures`、`dynamic` 和 `mandatory`。实际采用看验证报告的 `applied`，实际执行看 `actions`。新增的 `--pytest` 只做补查。默认按变更测试、直接消费者和间接消费者依次运行，含已识别 GUI 依赖的目录分进程。首个失败后检查未执行的后续动作。
+- `mode=review` 时查 `reason` 和 `unproven`。若仅保守范围大幅扩大，按提示核对静态候选并用 `--pytest` 补查。若候选已接近全仓或仍有不明入口，先核实变更边界、插件、共享夹具、外部读者和专项验收，必要时经授权按 `--mode affected` 验证。不得把 `needs_review`、空计划、预览或失败前已通过的部分当作提交许可。
+- `forecast_seconds` 取最近至多五次相同文件分组、成功且无复用的 pytest 动作耗时中位数，缺样本时为 `null`。预测和文件占比都不能用来跳过测试。实际处理超过 45 秒查 `diagnose`，排队另计。
+- 反射、运行时拼接、注解求值、插件注册和跨进程读取可能逃过静态推断。对这些入口补测。改变选测逻辑时用同树 `--mode audit` 对比失败清单，区分未执行与已通过。全仓测试仍须单独授权。
+
 ## 选择与按需收集
 
 以下命令从目标工作树根运行。`$工具` 与 `$解释器` 见 [主说明](../SKILL.md)。
