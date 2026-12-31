@@ -29,6 +29,12 @@
 - `forecast_seconds` 取最近至多五次相同文件分组、成功且无复用的 pytest 动作耗时中位数，缺样本时为 `null`。预测和文件占比都不能用来跳过测试。实际处理超过 45 秒查 `diagnose`，排队另计。
 - 反射、运行时拼接、注解求值、插件注册和跨进程读取可能逃过静态推断。对这些入口补测。改变选测逻辑时用同树 `--mode audit` 对比失败清单，区分未执行与已通过。全仓测试仍须单独授权。
 
+## Python 导入对照
+
+`select --collect-python` 的 `discovery.entries[]` 与 `verify` 的 `actions[]` 可提供 `python_imports`。仅匹配原生实现的 CPython 3.11 在独立 pytest 子进程自动启用 `single_pass`。`custom`、`unsupported` 和 `disabled` 均保留原生路径处理。`max_depth` 至少 12 层时检查 `example`，有 `collection_seconds` 时再结合实际耗时判断。诊断不会改范围。
+
+固定环境和输入，分别用默认值与子进程环境 `VITRO_CI_NAMESPACE=off` 重新收集，使用 `select --verify` 避免命中旧清单。核对用例顺序、模块来源和搜索路径。开关纳入指纹，最终提交使用同一环境取得和核验回执。不要修改系统环境或补包入口。
+
 ## 选择与按需收集
 
 以下命令从目标工作树根运行。`$工具` 与 `$解释器` 见 [主说明](../SKILL.md)。
