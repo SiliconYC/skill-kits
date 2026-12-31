@@ -64,6 +64,10 @@
 
 在同一工作树执行 `& $解释器 -I -B -X utf8 $工具 diagnose --root . --limit 5`，指定本轮可追加 `--run-id 编号`。新版启动器可用 `pnpm scope diagnose`。未同步启动器时直接用 Python。只读历史，不执行验证。查看 `performance` 的队列、慢动作、慢例和同组趋势。默认 25 秒，`.test-verify.json` 可设 `budgetSeconds` 为 1 至 45 的整数。实际处理超过 45 秒（不含排队）暂停提交，定位、处置并记录原因。遇到通用误判按工具目录的 `维护指南.md` 主动修复并补回归。
 
+## 混合提交的扩大范围
+
+`select` 报告有 `web.local_fallback_inputs` 时，检查每条 `fallback_reasons`。仅在项目已声明 `trackImports: false` 且其余网页输入逐一命中 `check` 时，才可按 `vitro-python-testing` 显式补查 Python 并同时执行网页门禁。检查 `web.python_test_inputs` 中的资料与候选测试，路径常量不能证明断言有效。不要为通过本次提交而关闭导入追踪。未映射测试、解析缺口和未知输入需补齐依据再验证。
+
 ## 处理慢测与排队
 
 先查 `diagnose` 的 `failed_cases` 和原始回执的 `actions[].failure_examples`。遇到长流水线末尾失败，先单独复现失败动作，修复后再按暂存树完成全部必跑验证。原始结果可能含异常片段，分享前先检查。没有用例计时记录不能证明没有慢项。

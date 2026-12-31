@@ -37,6 +37,8 @@ description: 在 lab 或其他项目为 Python 变更筛选和运行相关测试
 
 遇到 `document_owner_only` 时检查实际读取文档的测试、脚本和独立验收。仅凭同目录推断的影响保留在保守范围，扩大时核实后用 `--pytest` 补充。
 
+混合提交出现 `web.local_fallback_inputs` 时，逐项核对扩大原因。`conftest.py` 改动要用 `--pytest` 覆盖所在目录，单个测试文件不够。核对 `web.python_test_inputs` 中资料路径对应的测试断言，并确认网页检查也实际运行。仍有缺口时先查原因，不要反复排队。
+
 工具不可用、清单有缺口或影响边界未确认时，按项目实际入口与依赖补查并说明限制。不能将空候选、缓存命中或收集超时作为跳过相关测试的依据。
 
 具体命令和结果说明见 [tools.md](references/tools.md)。
