@@ -66,3 +66,7 @@ $结果 | ConvertTo-Json -Depth 8
 ## 全局输入
 
 仅默认自动模式尝试缩小全局检查。查看 `global_analysis`。单独修改根目录 `tsconfig*.json` 的受支持诊断开关、两版都显式 `noEmit: true` 时，可运行声明的类型检查和必跑项目。pnpm 9 仅在局部 importer 变化、对应清单同时改动、安装锁一致、工作区和动作能定位时按包分析。根依赖、共享解析、构建语义、无法归类的配置仍需保留原门禁。用 `--mode affected` 核对未精简范围。
+
+## 预检、隔离和失败续跑
+
+真实提交验证先看 `preflight`，缺工具时核对目标工作树的安装位置。Python 目录之间互相污染可用 `--isolate-pytest`。若存在 `resumable`，先按[续跑条件](references/cli.md#失败后续跑)核实全部成功前缀，再决定是否在原命令追加 `--resume 失败编号`。无明确依据时完整重验。

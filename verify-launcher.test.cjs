@@ -133,3 +133,11 @@ test('Windows 默认使用本地持续集成，排队和动作时限分别传递
   assert.equal(calls[0].argv[4], 'D:/02-Coding/vitro_union/lab/孵化器/本地持续集成/__main__.py')
   assert.deepEqual(calls[0].argv.slice(8,12), args)
 })
+
+test('续跑仅将失败编号、隔离选项及原范围传给提交验证', () => {
+  const flags = ['--resume', '0123456789abcdef'.repeat(2), '--isolate-pytest', '--pytest', 'tests/unit']
+  const { calls, code } = launch(['verify', ...flags], 4, true)
+  assert.equal(code, 4)
+  assert.equal(calls.length, 1)
+  assert.deepEqual(calls[0].argv.slice(8), [...flags, '--staged', '--progress'])
+})
