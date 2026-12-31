@@ -52,7 +52,7 @@ Node 用例级选测还要看 `impact.deferred` 与 `file_check.events`。延后
 
 ## 测试失败的处理
 
-先查预检结果、`diagnose` 的 `failed_cases` 和原始回执的 `actions[].failure_examples`。修改源码、测试、依赖或工具后完整重验。仅当一次性外部故障已消失、输入不变、成功前缀独立且无后续依赖的副作用，才按[失败后续跑](references/verify.md#失败后续跑)使用 `--resume`。续跑后必须复核新编号，单列历史证据和本轮实际执行。
+先查预检结果、`diagnose` 的 `failed_cases` 和原始回执的 `actions[].failure_examples`。修复后重新暂存并执行原验证命令，日常验证按[修复后的输入](references/verify.md#修复代码后重新验证)自动重算必测范围和可复用文件。检查 `incremental`，单列历史证据、实际失败和未执行项。怀疑漏检或修改验证工具时在同一暂存树运行 `--mode audit`。仅当一次性外部故障已消失、输入不变、成功前缀独立且无后续依赖的副作用，才按[失败后续跑](references/verify.md#失败后续跑)使用 `--resume`。续跑后必须复核新编号，单列历史证据和本轮实际执行。
 
 - **生产代码错误**：修复生产代码。
 - **测试预期过时**：确认新行为正确后，同步更新测试代码。

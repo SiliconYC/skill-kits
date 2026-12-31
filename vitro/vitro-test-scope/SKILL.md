@@ -69,4 +69,4 @@ $结果 | ConvertTo-Json -Depth 8
 
 ## 预检、隔离和失败续跑
 
-真实提交验证先看 `preflight`，缺工具时核对目标工作树的安装位置。Python 目录之间互相污染可用 `--isolate-pytest`。若存在 `resumable`，先按[续跑条件](references/cli.md#失败后续跑)核实全部成功前缀，再决定是否在原命令追加 `--resume 失败编号`。无明确依据时完整重验。
+真实提交验证先看 `preflight`，缺工具时核对目标工作树的安装位置。Python 目录之间互相污染可用 `--isolate-pytest`。修改过代码后，重新暂存并使用[日常修复验证](references/cli.md#修复代码后重新验证)，核对 `incremental` 和本轮新回执。若输入未变且存在 `resumable`，先按[续跑条件](references/cli.md#失败后续跑)核实全部成功前缀，再决定是否在原命令追加 `--resume 失败编号`。无明确依据时完整重验。

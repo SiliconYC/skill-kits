@@ -134,6 +134,15 @@ test('Windows 默认使用本地持续集成，排队和动作时限分别传递
   assert.deepEqual(calls[0].argv.slice(8,12), args)
 })
 
+test('修改后自动重验不隐式续跑，强制重验仍原样传递', () => {
+  for (const flags of [[], ['--force'], ['--mode', 'audit']]) {
+    const { calls, code } = launch(['verify', ...flags], 0, true)
+    assert.equal(code, 0)
+    assert.equal(calls.length, 1)
+    assert.deepEqual(calls[0].argv.slice(8), [...flags, '--staged', '--progress'])
+  }
+})
+
 test('续跑仅将失败编号、隔离选项及原范围传给提交验证', () => {
   const flags = ['--resume', '0123456789abcdef'.repeat(2), '--isolate-pytest', '--pytest', 'tests/unit']
   const { calls, code } = launch(['verify', ...flags], 4, true)
