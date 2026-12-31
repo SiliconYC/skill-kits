@@ -35,6 +35,8 @@
 
 固定环境和输入，分别用默认值与子进程环境 `VITRO_CI_NAMESPACE=off` 重新收集，使用 `select --verify` 避免命中旧清单。核对用例顺序、模块来源和搜索路径。开关纳入指纹，最终提交使用同一环境取得和核验回执。不要修改系统环境或补包入口。
 
+可信 lab 内的 `G_套件/C_服务/A_零件/x200_系统管理/命名空间路径.py` 同时供 CI 和 Ceno 使用。共享源码参与收集和验证身份，缺件时 CI 恢复原生。只在原生路径未变时复用现有结果，`single_pass` 表示装入成功，不代表每条导入都走了快路径。Ceno Qt 桌面另用 `CENO_STARTUP_NAMESPACE=off`，验证步骤见 `vitro-python-testing` 的 `references/tools.md`。
+
 ## 选择与按需收集
 
 以下命令从目标工作树根运行。`$工具` 与 `$解释器` 见 [主说明](../SKILL.md)。
